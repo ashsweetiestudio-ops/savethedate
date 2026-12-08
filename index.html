@@ -1,326 +1,498 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Friday December 18th</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#FFF6F9;
-  --card:#FFFFFF;
-  --ink:#2B1E24;
-  --muted:#7A626D;
-  --line:#F0D8E2;
-  --accent:#E972A7;
-  --accent-hover:#D85C93;
-  --accent-soft:#FCE7F0;
-  --accent-ink:#FFFFFF;
-  --butter:#F7D560;
-  --shadow:0 12px 30px rgba(233,114,167,0.14);
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100vh;
-  background:radial-gradient(circle at top right, #FFE5F0 0%, var(--bg) 55%);
-  color:var(--ink);
-  font-family:"DM Sans",system-ui,sans-serif;
-  display:grid;
-  place-items:center;
-  padding:20px 16px;
-}
-main{
-  width:100%;
-  max-width:480px;
-}
-.card{
-  background:var(--card);
-  border:2px solid var(--line);
-  border-radius:26px;
-  padding:28px 24px;
-  box-shadow:var(--shadow);
-  text-align:center;
-  animation:popIn .3s cubic-bezier(.2,.9,.3,1.1);
-}
-@keyframes popIn{
-  from{opacity:0;transform:translateY(10px) scale(.98)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-.hidden{display:none !important}
-
-h1{
-  font:800 clamp(26px,6vw,34px)/1.12 "Bricolage Grotesque",sans-serif;
-  margin:8px 0 10px;
-  letter-spacing:-0.02em;
-}
-p.sub{
-  color:var(--muted);
-  font-size:16px;
-  margin:0 0 24px;
-}
-.pill-tag{
-  display:inline-block;
-  background:var(--accent-soft);
-  color:var(--accent);
-  font:700 12px "DM Sans",sans-serif;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  padding:6px 12px;
-  border-radius:999px;
-  margin-bottom:6px;
-}
-
-/* Buttons */
-.btn-row{
-  display:flex;
-  gap:12px;
-  justify-content:center;
-}
-.btn{
-  flex:1;
-  background:var(--accent);
-  color:var(--accent-ink);
-  font:700 17px "Bricolage Grotesque",sans-serif;
-  padding:14px 20px;
-  border-radius:16px;
-  border:2px solid var(--accent);
-  cursor:pointer;
-  transition:transform .12s, background .15s;
-}
-.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px)}
-.btn:active{transform:translateY(1px)}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.btn.no{
-  background:var(--card);
-  color:var(--muted);
-  border-color:var(--line);
-}
-.btn.no:hover{
-  background:#FFF0F5;
-  color:var(--ink);
-  border-color:var(--accent);
-}
-.btn.full{width:100%;margin-top:20px}
-
-/* Modal when clicking No */
-.overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(43,30,36,0.45);
-  backdrop-filter:blur(4px);
-  display:grid;
-  place-items:center;
-  padding:20px;
-  z-index:50;
-}
-.modal{
-  background:var(--card);
-  border:2px solid var(--line);
-  border-radius:24px;
-  padding:28px 24px;
-  max-width:340px;
-  width:100%;
-  text-align:center;
-  box-shadow:0 20px 45px rgba(0,0,0,0.2);
-  animation:shake .35s ease;
-}
-@keyframes shake{
-  0%,100%{transform:translateX(0)}
-  20%,60%{transform:translateX(-7px)}
-  40%,80%{transform:translateX(7px)}
-}
-.modal-emoji{font-size:44px;margin-bottom:6px}
-.modal h2{font:800 24px "Bricolage Grotesque",sans-serif;margin:0 0 8px}
-.modal p{color:var(--muted);margin:0 0 20px;font-size:15px}
-
-/* Calendar */
-.cal-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:14px;
-}
-.cal-head b{
-  font:700 19px "Bricolage Grotesque",sans-serif;
-}
-.cal-nav{
-  width:36px;
-  height:36px;
-  border-radius:12px;
-  border:1.5px solid var(--line);
-  background:var(--bg);
-  color:var(--ink);
-  font:700 18px "DM Sans",sans-serif;
-  cursor:pointer;
-}
-.cal-nav:hover{border-color:var(--accent);color:var(--accent)}
-.cal-grid{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:6px;
-}
-.dow{
-  font:700 12px "DM Sans",sans-serif;
-  color:var(--muted);
-  padding-bottom:6px;
-}
-.day{
-  aspect-ratio:1;
-  border-radius:12px;
-  border:1.5px solid transparent;
-  background:var(--bg);
-  color:var(--ink);
-  font:700 15px "DM Sans",sans-serif;
-  cursor:pointer;
-  transition:all .12s;
-}
-.day:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
-.day.selected{
-  background:var(--accent);
-  color:var(--accent-ink);
-  border-color:var(--accent);
-  transform:scale(1.06);
-}
-.day:disabled{
-  background:transparent;
-  color:#C9B6BF;
-  cursor:default;
-}
-.day.empty{background:transparent;cursor:default}
-
-/* Activities grid */
-.act-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  text-align:left;
-}
-.act-btn{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:13px 14px;
-  border-radius:16px;
-  border:2px solid var(--line);
-  background:var(--bg);
-  color:var(--ink);
-  font:600 14px "DM Sans",sans-serif;
-  cursor:pointer;
-  transition:all .14s;
-}
-.act-btn:hover{border-color:var(--accent)}
-.act-btn.active{
-  background:var(--accent-soft);
-  border-color:var(--accent);
-  color:var(--ink);
-}
-.act-btn span.ico{font-size:20px;flex:none}
-.custom-input{
-  width:100%;
-  margin-top:12px;
-  padding:12px 14px;
-  border-radius:14px;
-  border:2px solid var(--line);
-  font:500 15px "DM Sans",sans-serif;
-  color:var(--ink);
-  background:var(--bg);
-  outline:none;
-}
-.custom-input:focus{border-color:var(--accent);background:#FFF}
-
-/* Final Kitten + Summary */
-.kitten-wrap{
-  position:relative;
-  width:210px;
-  height:195px;
-  margin:0 auto 10px;
-}
-.kitten-svg{
-  width:100%;
-  height:100%;
-  animation:floatCat 2.8s ease-in-out infinite;
-}
-@keyframes floatCat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-6px)}
-}
-.summary-box{
-  background:var(--bg);
-  border:2px dashed var(--accent);
-  border-radius:18px;
-  padding:16px;
-  margin:18px 0 6px;
-  text-align:left;
-}
-.summary-box div{margin-bottom:8px;font-size:15px}
-.summary-box div:last-child{margin-bottom:0}
-.summary-box strong{color:var(--accent);font-family:"Bricolage Grotesque",sans-serif}
-.copy-btn{
-  background:var(--accent-soft);
-  color:var(--accent);
-  border:none;
-  font:700 14px "DM Sans",sans-serif;
-  padding:10px 16px;
-  border-radius:12px;
-  margin-top:12px;
-  cursor:pointer;
-  width:100%;
-}
-.copy-btn:hover{background:#F8D4E4}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Friday December 18th</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#120E14;
+      --bg-glow:#281927;
+      --surface:#1C1620;
+      --card:#231C28;
+      --ink:#F8EFF4;
+      --muted:#AD99A8;
+      --line:#3A2E40;
+      --accent:#F07EB0;
+      --accent-hover:#F794C0;
+      --accent-soft:rgba(240,126,176,0.16);
+      --accent-ink:#1A0D14;
+      --disabled:#56485B;
+      --shadow:0 18px 42px rgba(0,0,0,0.55);
+      color-scheme:dark;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:radial-gradient(circle at top right, var(--bg-glow) 0%, var(--bg) 60%);
+      color:var(--ink);
+      font-family:"DM Sans",system-ui,sans-serif;
+      display:grid;
+      place-items:center;
+      padding:20px 16px;
+    }
+    main{
+      width:100%;
+      max-width:480px;
+    }
+    .card{
+      background:var(--card);
+      border:2px solid var(--line);
+      border-radius:26px;
+      padding:28px 24px;
+      box-shadow:var(--shadow);
+      text-align:center;
+      animation:popIn .3s cubic-bezier(.2,.9,.3,1.1);
+    }
+    @keyframes popIn{
+      from{opacity:0;transform:translateY(10px) scale(.98)}
+      to{opacity:1;transform:translateY(0) scale(1)}
+    }
+    .hidden{display:none !important}
+    h1{
+      font:800 clamp(26px,6vw,34px)/1.12 "Bricolage Grotesque",sans-serif;
+      margin:8px 0 10px;
+      letter-spacing:-0.02em;
+    }
+    p.sub{
+      color:var(--muted);
+      font-size:16px;
+      margin:0 0 24px;
+    }
+    .pill-tag{
+      display:inline-block;
+      background:var(--accent-soft);
+      color:var(--accent);
+      font:700 12px "DM Sans",sans-serif;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      padding:6px 12px;
+      border-radius:999px;
+      margin-bottom:6px;
+    }
+    .btn-row{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+    }
+    .btn{
+      flex:1;
+      background:var(--accent);
+      color:var(--accent-ink);
+      font:700 17px "Bricolage Grotesque",sans-serif;
+      padding:14px 20px;
+      border-radius:16px;
+      border:2px solid var(--accent);
+      cursor:pointer;
+      transition:transform .12s, background .15s, border-color .15s;
+    }
+    .btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px)}
+    .btn:active{transform:translateY(1px)}
+    .btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+    .btn.no{
+      background:var(--surface);
+      color:var(--muted);
+      border-color:var(--line);
+    }
+    .btn.no:hover{
+      background:var(--accent-soft);
+      color:var(--ink);
+      border-color:var(--accent);
+    }
+    .btn.full{width:100%;margin-top:20px}
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(10,7,12,0.72);
+      backdrop-filter:blur(6px);
+      display:grid;
+      place-items:center;
+      padding:20px;
+      z-index:50;
+    }
+    .modal{
+      background:var(--card);
+      border:2px solid var(--line);
+      border-radius:24px;
+      padding:28px 24px;
+      max-width:340px;
+      width:100%;
+      text-align:center;
+      box-shadow:0 24px 50px rgba(0,0,0,0.65);
+      animation:shake .35s ease;
+    }
+    @keyframes shake{
+      0%,100%{transform:translateX(0)}
+      20%,60%{transform:translateX(-7px)}
+      40%,80%{transform:translateX(7px)}
+    }
+    .modal-emoji{font-size:44px;margin-bottom:6px}
+    .modal h2{font:800 24px "Bricolage Grotesque",sans-serif;margin:0 0 8px}
+    .modal p{color:var(--muted);margin:0 0 20px;font-size:15px}
+    .cal-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:14px;
+    }
+    .cal-head b{font:700 19px "Bricolage Grotesque",sans-serif}
+    .cal-nav{
+      width:36px;
+      height:36px;
+      border-radius:12px;
+      border:1.5px solid var(--line);
+      background:var(--surface);
+      color:var(--ink);
+      font:700 18px "DM Sans",sans-serif;
+      cursor:pointer;
+    }
+    .cal-nav:hover{border-color:var(--accent);color:var(--accent)}
+    .cal-grid{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:6px;
+    }
+    .dow{
+      font:700 12px "DM Sans",sans-serif;
+      color:var(--muted);
+      padding-bottom:6px;
+    }
+    .day{
+      aspect-ratio:1;
+      border-radius:12px;
+      border:1.5px solid transparent;
+      background:var(--surface);
+      color:var(--ink);
+      font:700 15px "DM Sans",sans-serif;
+      cursor:pointer;
+      transition:all .12s;
+    }
+    .day:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+    .day.selected{
+      background:var(--accent);
+      color:var(--accent-ink);
+      border-color:var(--accent);
+      transform:scale(1.06);
+    }
+    .day:disabled{
+      background:transparent;
+      color:var(--disabled);
+      cursor:default;
+    }
+    .day.empty{background:transparent;cursor:default}
+    .act-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      text-align:left;
+    }
+    .act-btn{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:13px 14px;
+      border-radius:16px;
+      border:2px solid var(--line);
+      background:var(--surface);
+      color:var(--ink);
+      font:600 14px "DM Sans",sans-serif;
+      cursor:pointer;
+      transition:all .14s;
+    }
+    .act-btn:hover{border-color:var(--accent)}
+    .act-btn.active{
+      background:var(--accent-soft);
+      border-color:var(--accent);
+      color:var(--ink);
+    }
+    .act-btn span.ico{font-size:20px;flex:none}
+    .custom-input{
+      width:100%;
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:2px solid var(--line);
+      font:500 15px "DM Sans",sans-serif;
+      color:var(--ink);
+      background:var(--surface);
+      outline:none;
+    }
+    .custom-input::placeholder{color:var(--muted)}
+    .custom-input:focus{border-color:var(--accent);background:#18121B}
+    .kitten-wrap{
+      position:relative;
+      width:210px;
+      height:195px;
+      margin:0 auto 10px;
+    }
+    .kitten-svg{
+      width:100%;
+      height:100%;
+      animation:floatCat 2.8s ease-in-out infinite;
+      filter:drop-shadow(0 8px 18px rgba(0,0,0,0.4));
+    }
+    @keyframes floatCat{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-6px)}
+    }
+    .summary-box{
+      background:var(--surface);
+      border:2px dashed var(--accent);
+      border-radius:18px;
+      padding:16px;
+      margin:18px 0 6px;
+      text-align:left;
+    }
+    .summary-box div{margin-bottom:8px;font-size:15px}
+    .summary-box div:last-child{margin-bottom:0}
+    .summary-box strong{color:var(--accent);font-family:"Bricolage Grotesque",sans-serif}
+    .copy-btn{
+      background:var(--accent-soft);
+      color:var(--accent);
+      border:1.5px solid rgba(240,126,176,0.3);
+      font:700 14px "DM Sans",sans-serif;
+      padding:11px 16px;
+      border-radius:12px;
+      margin-top:12px;
+      cursor:pointer;
+      width:100%;
+      transition:background .15s;
+    }
+    .copy-btn:hover{background:rgba(240,126,176,0.26)}
+  </style>
 </head>
 <body>
+  <main>
+    <section id="step-ask" class="card">
+      <span class="pill-tag">Important Question</span>
+      <h1>Friday December 18th</h1>
+      <p class="sub">Choose wisely...</p>
+      <div class="btn-row">
+        <button class="btn" id="yes-main" type="button" onclick="goYes()">Yes!</button>
+        <button class="btn no" id="no-main" type="button" onclick="openNo()">No</button>
+      </div>
+    </section>
 
-<main>
-  <!-- PAGE 1: THE QUESTION -->
-  <section id="step-ask" class="card">
-    <span class="pill-tag">Important Question</span>
-    <h1>Friday December 18th</h1>
-    <p class="sub">Choose wisely...</p>
-    <div class="btn-row">
-      <button class="btn" id="yes-main" type="button">Yes!</button>
-      <button class="btn no" id="no-main" type="button">No</button>
+    <section id="step-date" class="card hidden">
+      <span class="pill-tag">Step 1 of 2</span>
+      <h1>Pick a day</h1>
+      <p class="sub">When are you free?</p>
+      <div class="cal-head">
+        <button class="cal-nav" id="prev-mo" type="button" aria-label="Previous month" onclick="changeMonth(-1)">‹</button>
+        <b id="month-label"></b>
+        <button class="cal-nav" id="next-mo" type="button" aria-label="Next month" onclick="changeMonth(1)">›</button>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <button class="btn full" id="save-date" type="button" disabled onclick="goActivities()">Save the date</button>
+    </section>
+
+    <section id="step-activities" class="card hidden">
+      <span class="pill-tag">Step 2 of 2</span>
+      <h1>What should we do?</h1>
+      <p class="sub">Pick as many as you want!</p>
+      <div class="act-grid" id="act-grid"></div>
+      <input class="custom-input" id="custom-act" type="text" placeholder="Or type another idea here..." oninput="updateConfirmState()">
+      <button class="btn full" id="confirm-date" type="button" disabled onclick="goDone()">Confirm the date</button>
+    </section>
+
+    <section id="step-done" class="card hidden">
+      <div class="kitten-wrap">
+        <svg class="kitten-svg" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M34 42c-3-4-9-2-9 3 0 5 9 10 9 10s9-5 9-10c0-5-6-7-9-3z" fill="#F07EB0"/>
+          <path d="M186 34c-2.5-3.5-7.5-1.5-7.5 2.5 0 4 7.5 8.5 7.5 8.5s7.5-4.5 7.5-8.5c0-4-5-6-7.5-2.5z" fill="#F07EB0"/>
+          <path d="M174 68c-2-2.5-5.5-1-5.5 2 0 3 5.5 6 5.5 6s5.5-3 5.5-6c0-3-3.5-4.5-5.5-2z" fill="#FFB3D1"/>
+          <path d="M158 148c18 0 26-14 20-26-4-8-14-4-12 4" stroke="#E8DFD8" stroke-width="12" stroke-linecap="round"/>
+          <path d="M62 72L52 28L92 52Z" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M65 65L59 38L84 53Z" fill="#FFB8D2"/>
+          <path d="M158 72L168 28L128 52Z" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M155 65L161 38L136 53Z" fill="#FFB8D2"/>
+          <ellipse cx="110" cy="144" rx="46" ry="38" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5"/>
+          <ellipse cx="110" cy="84" rx="52" ry="42" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5"/>
+          <path d="M102 44v10M110 43v12M118 44v10" stroke="#D9C8C0" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="88" cy="82" r="7" fill="#2D2028"/>
+          <circle cx="86" cy="79.5" r="2.5" fill="#FFFFFF"/>
+          <circle cx="132" cy="82" r="7" fill="#2D2028"/>
+          <circle cx="130" cy="79.5" r="2.5" fill="#FFFFFF"/>
+          <ellipse cx="75" cy="93" rx="8" ry="4.5" fill="#FFB8D2"/>
+          <ellipse cx="145" cy="93" rx="8" ry="4.5" fill="#FFB8D2"/>
+          <path d="M107 90h6l-3 4z" fill="#F07EB0"/>
+          <path d="M101 97c2.5 3.5 7 3.5 9 0 2 3.5 6.5 3.5 9 0" stroke="#2D2028" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M52 84l14 2M50 93l15-1M168 84l-14 2M170 93l-15-1" stroke="#2D2028" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="66" y="114" width="88" height="58" rx="8" fill="#FCE8F1" stroke="#2D2028" stroke-width="3.5"/>
+          <path d="M68 117l42 32 42-32" stroke="#2D2028" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M68 169l30-24M152 169l-30-24" stroke="#E2B2C8" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M110 137c-4-5.5-12-2.5-12 4 0 6.5 12 13 12 13s12-6.5 12-13c0-6.5-8-9.5-12-4z" fill="#E9538E" stroke="#2D2028" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="64" cy="143" rx="11" ry="9" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5"/>
+          <ellipse cx="156" cy="143" rx="11" ry="9" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5"/>
+        </svg>
+      </div>
+      <span class="pill-tag">It's a date!</span>
+      <h1>Can't wait to hang out!</h1>
+      <p class="sub">Your invite has been sealed with love.</p>
+      <div class="summary-box" id="summary-box"></div>
+      <button class="copy-btn" id="copy-btn" type="button">Copy details to send back</button>
+    </section>
+  </main>
+
+  <div id="no-modal" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-emoji">😿</div>
+      <h2>u cant do that</h2>
+      <p id="no-sub">Nice try, that button is broken.</p>
+      <button class="btn full" id="yes-modal" type="button" style="margin-top:0" onclick="goYes()">Yes, I wanna hang out!</button>
     </div>
-  </section>
+  </div>
 
-  <!-- PAGE 2: CALENDAR PICKER -->
-  <section id="step-date" class="card hidden">
-    <span class="pill-tag">Step 1 of 2</span>
-    <h1>Pick a day</h1>
-    <p class="sub">When are you free?</p>
+  <script>
+    const activitiesList = [
+      { id: "bracelets", label: "Charm bracelet making", icon: "📿" },
+      { id: "polaroids", label: "Polaroids", icon: "📸" },
+      { id: "cafe", label: "Cafe", icon: "🧋" },
+      { id: "dessert", label: "Dessert", icon: "🍰" },
+      { id: "skating", label: "Ice skating", icon: "⛸️" },
+      { id: "pottery", label: "Pottery painting", icon: "🎨" },
+      { id: "mall", label: "Mall", icon: "🛍️" },
+      { id: "arcade", label: "Arcade", icon: "🕹️" }
+    ];
 
-    <div class="cal-head">
-      <button class="cal-nav" id="prev-mo" type="button" aria-label="Previous month">‹</button>
-      <b id="month-label"></b>
-      <button class="cal-nav" id="next-mo" type="button" aria-label="Next month">›</button>
-    </div>
-    <div class="cal-grid" id="cal-grid"></div>
+    let selectedDate = null;
+    let selectedActs = new Set();
 
-    <button class="btn full" id="save-date" type="button" disabled>Save the date</button>
-  </section>
+    function showStep(id) {
+      ["step-ask", "step-date", "step-activities", "step-done"].forEach(s => {
+        document.getElementById(s).classList.toggle("hidden", s !== id);
+      });
+    }
 
-  <!-- PAGE 3: ACTIVITY PICKER -->
-  <section id="step-activities" class="card hidden">
-    <span class="pill-tag">Step 2 of 2</span>
-    <h1>What should we do?</h1>
-    <p class="sub">Pick as many as you want!</p>
+    function openNo() {
+      document.getElementById("no-modal").classList.remove("hidden");
+    }
 
-    <div class="act-grid" id="act-grid"></div>
-    <input class="custom-input" id="custom-act" type="text" placeholder="Or type another idea here...">
+    function goYes() {
+      document.getElementById("no-modal").classList.add("hidden");
+      showStep("step-date");
+    }
 
-    <button class="btn full" id="confirm-date" type="button" disabled>Confirm the date</button>
-  </section>
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    let viewYear = today.getFullYear();
+    let viewMonth = today.getMonth();
 
-  <!-- PAGE 4: CUTE KITTEN + HEART ENVELOPE -->
-  <section id="step-done" class="card hidden">
-    <div class="kitten-wrap">
-      <svg class="kitten-svg" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Floating mini hearts -->
-        <path d="M34 42c-3-4-9-2-9 3 0 5 9 10 9 10s9-5 9-10c0-5-6-7-9-3z" fill="#FF85B8"/>
-        <path d="M186 34c-2.5-3.5-7.5-1.5-7.5 2.5 0 4 7.5 8.5 7.5 8.5s7.5-4.5 7.5-8.5c0-4-5-6-7.5-2.5z" fill="#FF85B8"/>
-        <path d="M174 68c-2-2.5-5.5-1-5.5 2 0 3 5.5 6 5.5 6s5.5-3 5.5-6c0-3-3.5-4.5-5.5-2z" fill="#FFB3D1"/>
+    const monthLabel = document.getElementById("month-label");
+    const calGrid = document.getElementById("cal-grid");
+    const saveDateBtn = document.getElementById("save-date");
 
-        <!-- Kitten tail -->
-        <path d="M158 1
+    function renderCalendar() {
+      const firstDay = new Date(viewYear, viewMonth, 1);
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      monthLabel.textContent = firstDay.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+      calGrid.innerHTML = "";
+      ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(d => {
+        const el = document.createElement("div");
+        el.className = "dow";
+        el.textContent = d;
+        calGrid.appendChild(el);
+      });
+
+      for (let i = 0; i < firstDay.getDay(); i++) {
+        const empty = document.createElement("div");
+        empty.className = "day empty";
+        calGrid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cellDate = new Date(viewYear, viewMonth, d);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day";
+        btn.textContent = d;
+
+        if (cellDate < today) {
+          btn.disabled = true;
+        } else {
+          if (selectedDate && cellDate.getTime() === selectedDate.getTime()) {
+            btn.classList.add("selected");
+          }
+          btn.addEventListener("click", () => {
+            selectedDate = cellDate;
+            saveDateBtn.disabled = false;
+            renderCalendar();
+          });
+        }
+        calGrid.appendChild(btn);
+      }
+    }
+
+    function changeMonth(delta) {
+      viewMonth += delta;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      renderCalendar();
+    }
+
+    function goActivities() {
+      if (selectedDate) showStep("step-activities");
+    }
+
+    const actGrid = document.getElementById("act-grid");
+    const customActInput = document.getElementById("custom-act");
+    const confirmBtn = document.getElementById("confirm-date");
+
+    function updateConfirmState() {
+      confirmBtn.disabled = selectedActs.size === 0 && customActInput.value.trim() === "";
+    }
+
+    activitiesList.forEach(act => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "act-btn";
+      btn.innerHTML = `<span class="ico">${act.icon}</span><span>${act.label}</span>`;
+      btn.addEventListener("click", () => {
+        if (selectedActs.has(act.label)) {
+          selectedActs.delete(act.label);
+          btn.classList.remove("active");
+        } else {
+          selectedActs.add(act.label);
+          btn.classList.add("active");
+        }
+        updateConfirmState();
+      });
+      actGrid.appendChild(btn);
+    });
+
+    function goDone() {
+      const chosen = [...selectedActs];
+      const customVal = customActInput.value.trim();
+      if (customVal) chosen.push(customVal);
+
+      const formattedDate = selectedDate.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      document.getElementById("summary-box").innerHTML = `
+        <div><strong>When:</strong> ${formattedDate}</div>
+        <div><strong>Plans:</strong> ${chosen.join(", ")}</div>
+      `;
+
+      const copyBtn = document.getElementById("copy-btn");
+      copyBtn.onclick = () => {
+        const msg = `I said YES! Let's hang out on ${formattedDate} — Activities: ${chosen.join(", ")} 💌`;
+        navigator.clipboard.writeText(msg).then(() => {
+          copyBtn.textContent = "Copied! Ready to paste 💌";
+        });
+      };
+
+      showStep("step-done");
+    }
+
+    renderCalendar();
+  </script>
+</body>
+</html>
