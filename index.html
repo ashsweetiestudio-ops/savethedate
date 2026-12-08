@@ -243,12 +243,65 @@
       border:2px dashed var(--accent);
       border-radius:18px;
       padding:16px;
-      margin:18px 0 6px;
+      margin:18px 0 14px;
       text-align:left;
     }
     .summary-box div{margin-bottom:8px;font-size:15px}
     .summary-box div:last-child{margin-bottom:0}
     .summary-box strong{color:var(--accent);font-family:"Bricolage Grotesque",sans-serif}
+
+    /* Email Send Box */
+    .email-box{
+      background:var(--surface);
+      border:1.5px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      margin-top:12px;
+      text-align:left;
+    }
+    .email-box label{
+      display:block;
+      font:700 13px "DM Sans",sans-serif;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+    .email-row{
+      display:flex;
+      gap:8px;
+    }
+    .email-input{
+      flex:1;
+      min-width:0;
+      padding:11px 13px;
+      border-radius:12px;
+      border:1.5px solid var(--line);
+      background:var(--card);
+      color:var(--ink);
+      font:500 14px "DM Sans",sans-serif;
+      outline:none;
+    }
+    .email-input::placeholder{color:var(--muted)}
+    .email-input:focus{border-color:var(--accent)}
+    .send-btn{
+      background:var(--accent);
+      color:var(--accent-ink);
+      border:none;
+      font:700 14px "Bricolage Grotesque",sans-serif;
+      padding:11px 16px;
+      border-radius:12px;
+      cursor:pointer;
+      white-space:nowrap;
+      transition:background .15s;
+    }
+    .send-btn:hover{background:var(--accent-hover)}
+    .send-btn:disabled{opacity:.5;cursor:not-allowed}
+    .email-status{
+      font-size:13px;
+      color:var(--accent);
+      margin:8px 0 0;
+      min-height:18px;
+    }
+
     .copy-btn{
       background:var(--accent-soft);
       color:var(--accent);
@@ -256,7 +309,7 @@
       font:700 14px "DM Sans",sans-serif;
       padding:11px 16px;
       border-radius:12px;
-      margin-top:12px;
+      margin-top:10px;
       cursor:pointer;
       width:100%;
       transition:background .15s;
@@ -329,10 +382,21 @@
           <ellipse cx="156" cy="143" rx="11" ry="9" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5"/>
         </svg>
       </div>
-      <span class="pill-tag">It's a date!</span>
-      <h1>Can't wait to hang out!</h1>
+      <span class="pill-tag">yay!</span>
+      <h1>here's your invite!</h1>
       <p class="sub">Your invite has been sealed with love.</p>
+
       <div class="summary-box" id="summary-box"></div>
+
+      <div class="email-box">
+        <label for="recipient-email">Enter your email to send a copy:</label>
+        <div class="email-row">
+          <input class="email-input" id="recipient-email" type="email" placeholder="you@example.com">
+          <button class="send-btn" id="send-email-btn" type="button" onclick="sendInviteEmail()">Send 💌</button>
+        </div>
+        <p class="email-status" id="email-status"></p>
+      </div>
+
       <button class="copy-btn" id="copy-btn" type="button">Copy details to send back</button>
     </section>
   </main>
@@ -347,6 +411,11 @@
   </div>
 
   <script>
+    /* Optional EmailJS keys (leave blank to use default mail app) */
+    const EMAILJS_PUBLIC_KEY = "";
+    const EMAILJS_SERVICE_ID = "";
+    const EMAILJS_TEMPLATE_ID = "";
+
     const activitiesList = [
       { id: "bracelets", label: "Charm bracelet making", icon: "📿" },
       { id: "polaroids", label: "Polaroids", icon: "📸" },
@@ -360,6 +429,7 @@
 
     let selectedDate = null;
     let selectedActs = new Set();
+    let finalSummaryText = "";
 
     function showStep(id) {
       ["step-ask", "step-date", "step-activities", "step-done"].forEach(s => {
@@ -476,6 +546,8 @@
         year: "numeric"
       });
 
+      finalSummaryText = `It's a date! 💌\nWhen: ${formattedDate}\nPlans: ${chosen.join(", ")}`;
+
       document.getElementById("summary-box").innerHTML = `
         <div><strong>When:</strong> ${formattedDate}</div>
         <div><strong>Plans:</strong> ${chosen.join(", ")}</div>
@@ -490,6 +562,51 @@
       };
 
       showStep("step-done");
+    }
+
+    async function sendInviteEmail() {
+      const emailInput = document.getElementById("recipient-email");
+      const status = document.getElementById("email-status");
+      const sendBtn = document.getElementById("send-email-btn");
+      const email = emailInput.value.trim();
+
+      if (!email || !email.includes("@")) {
+        status.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      if (EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID) {
+        sendBtn.disabled = true;
+        status.textContent = "Sending invite...";
+        try {
+          const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              service_id: EMAILJS_SERVICE_ID,
+              template_id: EMAILJS_TEMPLATE_ID,
+              user_id: EMAILJS_PUBLIC_KEY,
+              template_params: {
+                to_email: email,
+                message: finalSummaryText
+              }
+            })
+          });
+          if (res.ok) {
+            status.textContent = "Sent to " + email + "! 💌";
+          } else {
+            throw new Error("Failed");
+          }
+        } catch (err) {
+          status.textContent = "Could not auto-send — opening your mail app instead...";
+          window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("It's a date! 💌")}&body=${encodeURIComponent(finalSummaryText)}`;
+        } finally {
+          sendBtn.disabled = false;
+        }
+      } else {
+        status.textContent = "Opening your email app...";
+        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("It's a date! 💌")}&body=${encodeURIComponent(finalSummaryText)}`;
+      }
     }
 
     renderCalendar();
