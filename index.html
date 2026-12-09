@@ -8,26 +8,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#120E14;
-      --bg-glow:#281927;
-      --surface:#1C1620;
-      --card:#231C28;
-      --ink:#F8EFF4;
-      --muted:#AD99A8;
-      --line:#3A2E40;
-      --accent:#F07EB0;
-      --accent-hover:#F794C0;
-      --accent-soft:rgba(240,126,176,0.16);
-      --accent-ink:#1A0D14;
-      --disabled:#56485B;
-      --shadow:0 18px 42px rgba(0,0,0,0.55);
+      --bg:#13060A;
+      --bg-glow:#4A1123;
+      --surface:#230D14;
+      --card:#2C111A;
+      --ink:#FFF2F5;
+      --muted:#D6A4B2;
+      --line:#592234;
+      --accent:#FF6B9D;
+      --accent-hover:#FF8CB3;
+      --crimson:#B81D46;
+      --accent-soft:rgba(255,107,157,0.18);
+      --accent-ink:#240710;
+      --disabled:#6E3849;
+      --shadow:0 20px 48px rgba(18,3,8,0.72);
       color-scheme:dark;
     }
     *{box-sizing:border-box}
     body{
       margin:0;
       min-height:100vh;
-      background:radial-gradient(circle at top right, var(--bg-glow) 0%, var(--bg) 60%);
+      background:
+        radial-gradient(circle at 80% 10%, var(--bg-glow) 0%, transparent 55%),
+        radial-gradient(circle at 15% 90%, #360B18 0%, var(--bg) 65%);
       color:var(--ink);
       font-family:"DM Sans",system-ui,sans-serif;
       display:grid;
@@ -39,11 +42,11 @@
       max-width:480px;
     }
     .card{
-      background:var(--card);
+      background:linear-gradient(165deg, #32131D 0%, var(--card) 100%);
       border:2px solid var(--line);
       border-radius:26px;
       padding:28px 24px;
-      box-shadow:var(--shadow);
+      box-shadow:var(--shadow), inset 0 1px 0 rgba(255,175,200,0.12);
       text-align:center;
       animation:popIn .3s cubic-bezier(.2,.9,.3,1.1);
     }
@@ -64,12 +67,13 @@
     }
     .pill-tag{
       display:inline-block;
-      background:var(--accent-soft);
-      color:var(--accent);
+      background:linear-gradient(135deg, rgba(184,29,70,0.35), rgba(255,107,157,0.22));
+      border:1px solid rgba(255,107,157,0.35);
+      color:#FF9EC0;
       font:700 12px "DM Sans",sans-serif;
       text-transform:uppercase;
       letter-spacing:.08em;
-      padding:6px 12px;
+      padding:6px 13px;
       border-radius:999px;
       margin-bottom:6px;
     }
@@ -80,33 +84,38 @@
     }
     .btn{
       flex:1;
-      background:var(--accent);
-      color:var(--accent-ink);
+      background:linear-gradient(135deg, #FF7AA8 0%, #E02E63 100%);
+      color:#FFF8FA;
+      text-shadow:0 1px 2px rgba(70,8,25,0.4);
       font:700 17px "Bricolage Grotesque",sans-serif;
       padding:14px 20px;
       border-radius:16px;
-      border:2px solid var(--accent);
+      border:2px solid #FF8CB3;
+      box-shadow:0 6px 18px rgba(224,46,99,0.35);
       cursor:pointer;
-      transition:transform .12s, background .15s, border-color .15s;
+      transition:transform .12s, filter .15s, box-shadow .15s;
     }
-    .btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-1px)}
+    .btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,107,157,0.45)}
     .btn:active{transform:translateY(1px)}
-    .btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+    .btn:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
     .btn.no{
       background:var(--surface);
       color:var(--muted);
       border-color:var(--line);
+      box-shadow:none;
+      text-shadow:none;
     }
     .btn.no:hover{
       background:var(--accent-soft);
       color:var(--ink);
       border-color:var(--accent);
+      filter:none;
     }
     .btn.full{width:100%;margin-top:20px}
     .overlay{
       position:fixed;
       inset:0;
-      background:rgba(10,7,12,0.72);
+      background:rgba(16,4,8,0.78);
       backdrop-filter:blur(6px);
       display:grid;
       place-items:center;
@@ -114,14 +123,14 @@
       z-index:50;
     }
     .modal{
-      background:var(--card);
+      background:linear-gradient(165deg, #36131E 0%, #240C14 100%);
       border:2px solid var(--line);
       border-radius:24px;
       padding:28px 24px;
       max-width:340px;
       width:100%;
       text-align:center;
-      box-shadow:0 24px 50px rgba(0,0,0,0.65);
+      box-shadow:0 24px 50px rgba(0,0,0,0.72);
       animation:shake .35s ease;
     }
     @keyframes shake{
@@ -172,10 +181,11 @@
     }
     .day:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
     .day.selected{
-      background:var(--accent);
-      color:var(--accent-ink);
-      border-color:var(--accent);
+      background:linear-gradient(135deg, #FF7AA8 0%, #D92358 100%);
+      color:#FFF8FA;
+      border-color:#FFA3C4;
       transform:scale(1.06);
+      box-shadow:0 4px 12px rgba(217,35,88,0.45);
     }
     .day:disabled{
       background:transparent;
@@ -204,9 +214,10 @@
     }
     .act-btn:hover{border-color:var(--accent)}
     .act-btn.active{
-      background:var(--accent-soft);
+      background:linear-gradient(135deg, rgba(184,29,70,0.34), rgba(255,107,157,0.22));
       border-color:var(--accent);
       color:var(--ink);
+      box-shadow:0 4px 14px rgba(184,29,70,0.25);
     }
     .act-btn span.ico{font-size:20px;flex:none}
     .custom-input{
@@ -221,22 +232,22 @@
       outline:none;
     }
     .custom-input::placeholder{color:var(--muted)}
-    .custom-input:focus{border-color:var(--accent);background:#18121B}
+    .custom-input:focus{border-color:var(--accent);background:#1C0910}
     .kitten-wrap{
       position:relative;
-      width:210px;
-      height:195px;
-      margin:0 auto 10px;
+      width:230px;
+      height:215px;
+      margin:0 auto 6px;
     }
     .kitten-svg{
       width:100%;
       height:100%;
-      animation:floatCat 2.8s ease-in-out infinite;
-      filter:drop-shadow(0 8px 18px rgba(0,0,0,0.4));
+      animation:floatCat 2.6s ease-in-out infinite;
+      filter:drop-shadow(0 10px 22px rgba(224,46,99,0.28));
     }
     @keyframes floatCat{
-      0%,100%{transform:translateY(0)}
-      50%{transform:translateY(-6px)}
+      0%,100%{transform:translateY(0) rotate(-1deg)}
+      50%{transform:translateY(-7px) rotate(1deg)}
     }
     .summary-box{
       background:var(--surface);
@@ -248,7 +259,7 @@
     }
     .summary-box div{margin-bottom:8px;font-size:15px}
     .summary-box div:last-child{margin-bottom:0}
-    .summary-box strong{color:var(--accent);font-family:"Bricolage Grotesque",sans-serif}
+    .summary-box strong{color:#FF8CB3;font-family:"Bricolage Grotesque",sans-serif}
 
     /* Email Send Box */
     .email-box{
@@ -283,29 +294,29 @@
     .email-input::placeholder{color:var(--muted)}
     .email-input:focus{border-color:var(--accent)}
     .send-btn{
-      background:var(--accent);
-      color:var(--accent-ink);
+      background:linear-gradient(135deg, #FF7AA8 0%, #D92358 100%);
+      color:#FFF8FA;
       border:none;
       font:700 14px "Bricolage Grotesque",sans-serif;
       padding:11px 16px;
       border-radius:12px;
       cursor:pointer;
       white-space:nowrap;
-      transition:background .15s;
+      transition:filter .15s;
     }
-    .send-btn:hover{background:var(--accent-hover)}
+    .send-btn:hover{filter:brightness(1.08)}
     .send-btn:disabled{opacity:.5;cursor:not-allowed}
     .email-status{
       font-size:13px;
-      color:var(--accent);
+      color:#FF9EC0;
       margin:8px 0 0;
       min-height:18px;
     }
 
     .copy-btn{
       background:var(--accent-soft);
-      color:var(--accent);
-      border:1.5px solid rgba(240,126,176,0.3);
+      color:#FF9EC0;
+      border:1.5px solid rgba(255,107,157,0.38);
       font:700 14px "DM Sans",sans-serif;
       padding:11px 16px;
       border-radius:12px;
@@ -314,7 +325,7 @@
       width:100%;
       transition:background .15s;
     }
-    .copy-btn:hover{background:rgba(240,126,176,0.26)}
+    .copy-btn:hover{background:rgba(255,107,157,0.28)}
   </style>
 </head>
 <body>
@@ -324,8 +335,8 @@
       <h1>Friday December 18th</h1>
       <p class="sub">Choose wisely...</p>
       <div class="btn-row">
-        <button class="btn" id="yes-main" type="button" onclick="goYes()">Yes!</button>
-        <button class="btn no" id="no-main" type="button" onclick="openNo()">No</button>
+        <button class="btn" id="yes-main" type="button">Yes!</button>
+        <button class="btn no" id="no-main" type="button">No</button>
       </div>
     </section>
 
@@ -334,12 +345,12 @@
       <h1>Pick a day</h1>
       <p class="sub">When are you free?</p>
       <div class="cal-head">
-        <button class="cal-nav" id="prev-mo" type="button" aria-label="Previous month" onclick="changeMonth(-1)">‹</button>
+        <button class="cal-nav" id="prev-mo" type="button" aria-label="Previous month">‹</button>
         <b id="month-label"></b>
-        <button class="cal-nav" id="next-mo" type="button" aria-label="Next month" onclick="changeMonth(1)">›</button>
+        <button class="cal-nav" id="next-mo" type="button" aria-label="Next month">›</button>
       </div>
       <div class="cal-grid" id="cal-grid"></div>
-      <button class="btn full" id="save-date" type="button" disabled onclick="goActivities()">Save the date</button>
+      <button class="btn full" id="save-date" type="button" disabled>Save the date</button>
     </section>
 
     <section id="step-activities" class="card hidden">
@@ -347,39 +358,61 @@
       <h1>What should we do?</h1>
       <p class="sub">Pick as many as you want!</p>
       <div class="act-grid" id="act-grid"></div>
-      <input class="custom-input" id="custom-act" type="text" placeholder="Or type another idea here..." oninput="updateConfirmState()">
-      <button class="btn full" id="confirm-date" type="button" disabled onclick="goDone()">Confirm the date</button>
+      <input class="custom-input" id="custom-act" type="text" placeholder="Or type another idea here...">
+      <button class="btn full" id="confirm-date" type="button" disabled>Confirm the date</button>
     </section>
 
     <section id="step-done" class="card hidden">
       <div class="kitten-wrap">
-        <svg class="kitten-svg" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M34 42c-3-4-9-2-9 3 0 5 9 10 9 10s9-5 9-10c0-5-6-7-9-3z" fill="#F07EB0"/>
-          <path d="M186 34c-2.5-3.5-7.5-1.5-7.5 2.5 0 4 7.5 8.5 7.5 8.5s7.5-4.5 7.5-8.5c0-4-5-6-7.5-2.5z" fill="#F07EB0"/>
-          <path d="M174 68c-2-2.5-5.5-1-5.5 2 0 3 5.5 6 5.5 6s5.5-3 5.5-6c0-3-3.5-4.5-5.5-2z" fill="#FFB3D1"/>
-          <path d="M158 148c18 0 26-14 20-26-4-8-14-4-12 4" stroke="#E8DFD8" stroke-width="12" stroke-linecap="round"/>
-          <path d="M62 72L52 28L92 52Z" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5" stroke-linejoin="round"/>
-          <path d="M65 65L59 38L84 53Z" fill="#FFB8D2"/>
-          <path d="M158 72L168 28L128 52Z" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5" stroke-linejoin="round"/>
-          <path d="M155 65L161 38L136 53Z" fill="#FFB8D2"/>
-          <ellipse cx="110" cy="144" rx="46" ry="38" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5"/>
-          <ellipse cx="110" cy="84" rx="52" ry="42" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5"/>
-          <path d="M102 44v10M110 43v12M118 44v10" stroke="#D9C8C0" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="88" cy="82" r="7" fill="#2D2028"/>
-          <circle cx="86" cy="79.5" r="2.5" fill="#FFFFFF"/>
-          <circle cx="132" cy="82" r="7" fill="#2D2028"/>
-          <circle cx="130" cy="79.5" r="2.5" fill="#FFFFFF"/>
-          <ellipse cx="75" cy="93" rx="8" ry="4.5" fill="#FFB8D2"/>
-          <ellipse cx="145" cy="93" rx="8" ry="4.5" fill="#FFB8D2"/>
-          <path d="M107 90h6l-3 4z" fill="#F07EB0"/>
-          <path d="M101 97c2.5 3.5 7 3.5 9 0 2 3.5 6.5 3.5 9 0" stroke="#2D2028" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M52 84l14 2M50 93l15-1M168 84l-14 2M170 93l-15-1" stroke="#2D2028" stroke-width="2.5" stroke-linecap="round"/>
-          <rect x="66" y="114" width="88" height="58" rx="8" fill="#FCE8F1" stroke="#2D2028" stroke-width="3.5"/>
-          <path d="M68 117l42 32 42-32" stroke="#2D2028" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M68 169l30-24M152 169l-30-24" stroke="#E2B2C8" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M110 137c-4-5.5-12-2.5-12 4 0 6.5 12 13 12 13s12-6.5 12-13c0-6.5-8-9.5-12-4z" fill="#E9538E" stroke="#2D2028" stroke-width="2.5" stroke-linejoin="round"/>
-          <ellipse cx="64" cy="143" rx="11" ry="9" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5"/>
-          <ellipse cx="156" cy="143" rx="11" ry="9" fill="#FFFDFB" stroke="#2D2028" stroke-width="3.5"/>
+        <svg class="kitten-svg" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="120" cy="116" r="82" fill="#FF6B9D" fill-opacity="0.14"/>
+          <circle cx="120" cy="116" r="62" fill="#B81D46" fill-opacity="0.18"/>
+          <path d="M36 52c-3.5-4.5-10-2-10 3.5 0 5.5 10 11 10 11s10-5.5 10-11c0-5.5-6.5-8-10-3.5z" fill="#FF6B9D"/>
+          <path d="M204 42c-3-4-8.5-1.8-8.5 3 0 4.8 8.5 9.5 8.5 9.5s8.5-4.7 8.5-9.5c0-4.8-5.5-7-8.5-3z" fill="#E02E63"/>
+          <path d="M192 82c-2-2.8-6-1.2-6 2.2 0 3.4 6 6.8 6 6.8s6-3.4 6-6.8c0-3.4-4-5-6-2.2z" fill="#FFB3CE"/>
+          <path d="M44 96l2.2 5.2 5.2 2.2-5.2 2.2-2.2 5.2-2.2-5.2-5.2-2.2 5.2-2.2z" fill="#FFD1E1"/>
+          <path d="M198 112l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z" fill="#FFD1E1"/>
+          <path d="M164 164c22 2 32-13 24-27-5-9-16-4-13 5" stroke="#FFF8FA" stroke-width="14" stroke-linecap="round"/>
+          <path d="M164 164c22 2 32-13 24-27-5-9-16-4-13 5" stroke="#3B1321" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <path d="M68 78C61 52 63 32 72 30C82 28 96 44 102 58Z" fill="#FFF8FA" stroke="#3B1321" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M72 71C68 53 69 40 75 39C81 38 91 49 95 59Z" fill="#FF9EC0"/>
+          <path d="M172 78C179 52 177 32 168 30C158 28 144 44 138 58Z" fill="#FFF8FA" stroke="#3B1321" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M168 71C172 53 171 40 165 39C159 38 149 49 145 59Z" fill="#FF9EC0"/>
+          <ellipse cx="120" cy="158" rx="45" ry="37" fill="#FFF8FA" stroke="#3B1321" stroke-width="3.5"/>
+          <ellipse cx="120" cy="94" rx="57" ry="45" fill="#FFF8FA" stroke="#3B1321" stroke-width="3.5"/>
+          <path d="M153 45C144 37 136 43 142 52C146 57 153 53 155 50Z" fill="#E02E63" stroke="#3B1321" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M161 48C171 43 175 52 167 58C162 61 157 55 157 52Z" fill="#E02E63" stroke="#3B1321" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="156" cy="50" r="4.2" fill="#FF8CB3" stroke="#3B1321" stroke-width="2.4"/>
+          <path d="M113 51C115 44 119 44 120 50C122 43 127 44 127 51" stroke="#3B1321" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="95" cy="93" rx="9.5" ry="10.5" fill="#3B1321"/>
+          <ellipse cx="95" cy="97" rx="6.5" ry="4.5" fill="#9E2449"/>
+          <circle cx="91.5" cy="88.5" r="3.6" fill="#FFFFFF"/>
+          <circle cx="98.5" cy="96.5" r="1.8" fill="#FFFFFF"/>
+          <ellipse cx="145" cy="93" rx="9.5" ry="10.5" fill="#3B1321"/>
+          <ellipse cx="145" cy="97" rx="6.5" ry="4.5" fill="#9E2449"/>
+          <circle cx="141.5" cy="88.5" r="3.6" fill="#FFFFFF"/>
+          <circle cx="148.5" cy="96.5" r="1.8" fill="#FFFFFF"/>
+          <path d="M89 78c3-2 7-2 10 0" stroke="#3B1321" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M141 78c3-2 7-2 10 0" stroke="#3B1321" stroke-width="2.3" stroke-linecap="round"/>
+          <ellipse cx="78" cy="105" rx="10" ry="5.5" fill="#FF8CB3" fill-opacity="0.78"/>
+          <path d="M74 104l2 3M79 104l2 3" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="162" cy="105" rx="10" ry="5.5" fill="#FF8CB3" fill-opacity="0.78"/>
+          <path d="M159 104l2 3M164 104l2 3" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="120" cy="101" rx="3.8" ry="2.6" fill="#FF6B9D"/>
+          <path d="M111 107.5c2.5 3.8 7 3.8 9 0 2 3.8 6.5 3.8 9 0" stroke="#3B1321" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M117 110.2c1.2 2.5 4.8 2.5 6 0" fill="#FF8CB3"/>
+          <path d="M55 95l13 2M54 104l13-1M185 95l-13 2M186 104l-13-1" stroke="#3B1321" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="74" y="126" width="92" height="60" rx="10" fill="#FFE6EF" stroke="#3B1321" stroke-width="3.5"/>
+          <path d="M76 129l44 33 44-33" stroke="#3B1321" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M76 183l31-25M164 183l-31-25" stroke="#F2A7C3" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M120 150c-4.5-6-13.5-2.8-13.5 4.5 0 7.2 13.5 14.5 13.5 14.5s13.5-7.3 13.5-14.5c0-7.3-9-10.5-13.5-4.5z" fill="#D92358" stroke="#3B1321" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M112 153c0-2 2-3.5 3.8-3" stroke="#FFB3CE" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="72" cy="156" rx="12" ry="10" fill="#FFF8FA" stroke="#3B1321" stroke-width="3.5"/>
+          <circle cx="72" cy="154" r="2.2" fill="#FF9EC0"/>
+          <circle cx="76" cy="157" r="2.2" fill="#FF9EC0"/>
+          <ellipse cx="168" cy="156" rx="12" ry="10" fill="#FFF8FA" stroke="#3B1321" stroke-width="3.5"/>
+          <circle cx="168" cy="154" r="2.2" fill="#FF9EC0"/>
+          <circle cx="164" cy="157" r="2.2" fill="#FF9EC0"/>
         </svg>
       </div>
       <span class="pill-tag">yay!</span>
@@ -392,7 +425,7 @@
         <label for="recipient-email">Enter your email to send a copy:</label>
         <div class="email-row">
           <input class="email-input" id="recipient-email" type="email" placeholder="you@example.com">
-          <button class="send-btn" id="send-email-btn" type="button" onclick="sendInviteEmail()">Send 💌</button>
+          <button class="send-btn" id="send-email-btn" type="button">Send 💌</button>
         </div>
         <p class="email-status" id="email-status"></p>
       </div>
@@ -406,210 +439,225 @@
       <div class="modal-emoji">😿</div>
       <h2>u cant do that</h2>
       <p id="no-sub">Nice try, that button is broken.</p>
-      <button class="btn full" id="yes-modal" type="button" style="margin-top:0" onclick="goYes()">Yes, I wanna hang out!</button>
+      <button class="btn full" id="yes-modal" type="button" style="margin-top:0">Yes, I wanna hang out!</button>
     </div>
   </div>
 
   <script>
-    /* Optional EmailJS keys (leave blank to use default mail app) */
-    const EMAILJS_PUBLIC_KEY = "";
-    const EMAILJS_SERVICE_ID = "";
-    const EMAILJS_TEMPLATE_ID = "";
+    document.addEventListener("DOMContentLoaded", () => {
+      /* Optional EmailJS keys (leave blank to use default mail app) */
+      const EMAILJS_PUBLIC_KEY = "";
+      const EMAILJS_SERVICE_ID = "";
+      const EMAILJS_TEMPLATE_ID = "";
 
-    const activitiesList = [
-      { id: "bracelets", label: "Charm bracelet making", icon: "📿" },
-      { id: "polaroids", label: "Polaroids", icon: "📸" },
-      { id: "cafe", label: "Cafe", icon: "🧋" },
-      { id: "dessert", label: "Dessert", icon: "🍰" },
-      { id: "skating", label: "Ice skating", icon: "⛸️" },
-      { id: "pottery", label: "Pottery painting", icon: "🎨" },
-      { id: "mall", label: "Mall", icon: "🛍️" },
-      { id: "arcade", label: "Arcade", icon: "🕹️" }
-    ];
+      const activitiesList = [
+        { id: "bracelets", label: "Charm bracelet making", icon: "📿" },
+        { id: "polaroids", label: "Polaroids", icon: "📸" },
+        { id: "cafe", label: "Cafe", icon: "🧋" },
+        { id: "dessert", label: "Dessert", icon: "🍰" },
+        { id: "skating", label: "Ice skating", icon: "⛸️" },
+        { id: "pottery", label: "Pottery painting", icon: "🎨" },
+        { id: "mall", label: "Mall", icon: "🛍️" },
+        { id: "arcade", label: "Arcade", icon: "🕹️" }
+      ];
 
-    let selectedDate = null;
-    let selectedActs = new Set();
-    let finalSummaryText = "";
+      let selectedDate = null;
+      let selectedActs = new Set();
+      let finalSummaryText = "";
 
-    function showStep(id) {
-      ["step-ask", "step-date", "step-activities", "step-done"].forEach(s => {
-        document.getElementById(s).classList.toggle("hidden", s !== id);
-      });
-    }
-
-    function openNo() {
-      document.getElementById("no-modal").classList.remove("hidden");
-    }
-
-    function goYes() {
-      document.getElementById("no-modal").classList.add("hidden");
-      showStep("step-date");
-    }
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    let viewYear = today.getFullYear();
-    let viewMonth = today.getMonth();
-
-    const monthLabel = document.getElementById("month-label");
-    const calGrid = document.getElementById("cal-grid");
-    const saveDateBtn = document.getElementById("save-date");
-
-    function renderCalendar() {
-      const firstDay = new Date(viewYear, viewMonth, 1);
-      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-      monthLabel.textContent = firstDay.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-
-      calGrid.innerHTML = "";
-      ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(d => {
-        const el = document.createElement("div");
-        el.className = "dow";
-        el.textContent = d;
-        calGrid.appendChild(el);
-      });
-
-      for (let i = 0; i < firstDay.getDay(); i++) {
-        const empty = document.createElement("div");
-        empty.className = "day empty";
-        calGrid.appendChild(empty);
+      function showStep(id) {
+        ["step-ask", "step-date", "step-activities", "step-done"].forEach(s => {
+          const el = document.getElementById(s);
+          if (el) el.classList.toggle("hidden", s !== id);
+        });
       }
 
-      for (let d = 1; d <= daysInMonth; d++) {
-        const cellDate = new Date(viewYear, viewMonth, d);
+      function openNo() {
+        document.getElementById("no-modal").classList.remove("hidden");
+      }
+
+      function goYes() {
+        document.getElementById("no-modal").classList.add("hidden");
+        renderCalendar();
+        showStep("step-date");
+      }
+
+      document.getElementById("yes-main").addEventListener("click", goYes);
+      document.getElementById("yes-modal").addEventListener("click", goYes);
+      document.getElementById("no-main").addEventListener("click", openNo);
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      let viewYear = today.getFullYear();
+      let viewMonth = today.getMonth();
+
+      const monthLabel = document.getElementById("month-label");
+      const calGrid = document.getElementById("cal-grid");
+      const saveDateBtn = document.getElementById("save-date");
+
+      function renderCalendar() {
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        monthLabel.textContent = firstDay.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+        calGrid.innerHTML = "";
+        ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(d => {
+          const el = document.createElement("div");
+          el.className = "dow";
+          el.textContent = d;
+          calGrid.appendChild(el);
+        });
+
+        for (let i = 0; i < firstDay.getDay(); i++) {
+          const empty = document.createElement("div");
+          empty.className = "day empty";
+          calGrid.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const cellDate = new Date(viewYear, viewMonth, d);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "day";
+          btn.textContent = d;
+
+          if (cellDate < today) {
+            btn.disabled = true;
+          } else {
+            if (selectedDate && cellDate.getTime() === selectedDate.getTime()) {
+              btn.classList.add("selected");
+            }
+            btn.addEventListener("click", () => {
+              selectedDate = cellDate;
+              saveDateBtn.disabled = false;
+              renderCalendar();
+            });
+          }
+          calGrid.appendChild(btn);
+        }
+      }
+
+      document.getElementById("prev-mo").addEventListener("click", () => {
+        viewMonth--;
+        if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+        renderCalendar();
+      });
+
+      document.getElementById("next-mo").addEventListener("click", () => {
+        viewMonth++;
+        if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+        renderCalendar();
+      });
+
+      saveDateBtn.addEventListener("click", () => {
+        if (selectedDate) showStep("step-activities");
+      });
+
+      const actGrid = document.getElementById("act-grid");
+      const customActInput = document.getElementById("custom-act");
+      const confirmBtn = document.getElementById("confirm-date");
+
+      function updateConfirmState() {
+        confirmBtn.disabled = selectedActs.size === 0 && customActInput.value.trim() === "";
+      }
+
+      customActInput.addEventListener("input", updateConfirmState);
+
+      activitiesList.forEach(act => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "day";
-        btn.textContent = d;
-
-        if (cellDate < today) {
-          btn.disabled = true;
-        } else {
-          if (selectedDate && cellDate.getTime() === selectedDate.getTime()) {
-            btn.classList.add("selected");
-          }
-          btn.addEventListener("click", () => {
-            selectedDate = cellDate;
-            saveDateBtn.disabled = false;
-            renderCalendar();
-          });
-        }
-        calGrid.appendChild(btn);
-      }
-    }
-
-    function changeMonth(delta) {
-      viewMonth += delta;
-      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-      renderCalendar();
-    }
-
-    function goActivities() {
-      if (selectedDate) showStep("step-activities");
-    }
-
-    const actGrid = document.getElementById("act-grid");
-    const customActInput = document.getElementById("custom-act");
-    const confirmBtn = document.getElementById("confirm-date");
-
-    function updateConfirmState() {
-      confirmBtn.disabled = selectedActs.size === 0 && customActInput.value.trim() === "";
-    }
-
-    activitiesList.forEach(act => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "act-btn";
-      btn.innerHTML = `<span class="ico">${act.icon}</span><span>${act.label}</span>`;
-      btn.addEventListener("click", () => {
-        if (selectedActs.has(act.label)) {
-          selectedActs.delete(act.label);
-          btn.classList.remove("active");
-        } else {
-          selectedActs.add(act.label);
-          btn.classList.add("active");
-        }
-        updateConfirmState();
-      });
-      actGrid.appendChild(btn);
-    });
-
-    function goDone() {
-      const chosen = [...selectedActs];
-      const customVal = customActInput.value.trim();
-      if (customVal) chosen.push(customVal);
-
-      const formattedDate = selectedDate.toLocaleDateString("en-US", {
-        weekday: "long",
-        month: "long",
-        day: "numeric",
-        year: "numeric"
-      });
-
-      finalSummaryText = `It's a date! 💌\nWhen: ${formattedDate}\nPlans: ${chosen.join(", ")}`;
-
-      document.getElementById("summary-box").innerHTML = `
-        <div><strong>When:</strong> ${formattedDate}</div>
-        <div><strong>Plans:</strong> ${chosen.join(", ")}</div>
-      `;
-
-      const copyBtn = document.getElementById("copy-btn");
-      copyBtn.onclick = () => {
-        const msg = `I said YES! Let's hang out on ${formattedDate} — Activities: ${chosen.join(", ")} 💌`;
-        navigator.clipboard.writeText(msg).then(() => {
-          copyBtn.textContent = "Copied! Ready to paste 💌";
-        });
-      };
-
-      showStep("step-done");
-    }
-
-    async function sendInviteEmail() {
-      const emailInput = document.getElementById("recipient-email");
-      const status = document.getElementById("email-status");
-      const sendBtn = document.getElementById("send-email-btn");
-      const email = emailInput.value.trim();
-
-      if (!email || !email.includes("@")) {
-        status.textContent = "Please enter a valid email address.";
-        return;
-      }
-
-      if (EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID) {
-        sendBtn.disabled = true;
-        status.textContent = "Sending invite...";
-        try {
-          const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              service_id: EMAILJS_SERVICE_ID,
-              template_id: EMAILJS_TEMPLATE_ID,
-              user_id: EMAILJS_PUBLIC_KEY,
-              template_params: {
-                to_email: email,
-                message: finalSummaryText
-              }
-            })
-          });
-          if (res.ok) {
-            status.textContent = "Sent to " + email + "! 💌";
+        btn.className = "act-btn";
+        btn.innerHTML = `<span class="ico">${act.icon}</span><span>${act.label}</span>`;
+        btn.addEventListener("click", () => {
+          if (selectedActs.has(act.label)) {
+            selectedActs.delete(act.label);
+            btn.classList.remove("active");
           } else {
-            throw new Error("Failed");
+            selectedActs.add(act.label);
+            btn.classList.add("active");
           }
-        } catch (err) {
-          status.textContent = "Could not auto-send — opening your mail app instead...";
-          window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("It's a date! 💌")}&body=${encodeURIComponent(finalSummaryText)}`;
-        } finally {
-          sendBtn.disabled = false;
-        }
-      } else {
-        status.textContent = "Opening your email app...";
-        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("It's a date! 💌")}&body=${encodeURIComponent(finalSummaryText)}`;
-      }
-    }
+          updateConfirmState();
+        });
+        actGrid.appendChild(btn);
+      });
 
-    renderCalendar();
+      confirmBtn.addEventListener("click", () => {
+        const chosen = [...selectedActs];
+        const customVal = customActInput.value.trim();
+        if (customVal) chosen.push(customVal);
+
+        const formattedDate = selectedDate.toLocaleDateString("en-US", {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        });
+
+        finalSummaryText = `It's a date! 💌\nWhen: ${formattedDate}\nPlans: ${chosen.join(", ")}`;
+
+        document.getElementById("summary-box").innerHTML = `
+          <div><strong>When:</strong> ${formattedDate}</div>
+          <div><strong>Plans:</strong> ${chosen.join(", ")}</div>
+        `;
+
+        const copyBtn = document.getElementById("copy-btn");
+        copyBtn.onclick = () => {
+          const msg = `I said YES! Let's hang out on ${formattedDate} — Activities: ${chosen.join(", ")} 💌`;
+          navigator.clipboard.writeText(msg).then(() => {
+            copyBtn.textContent = "Copied! Ready to paste 💌";
+          });
+        };
+
+        showStep("step-done");
+      });
+
+      document.getElementById("send-email-btn").addEventListener("click", async () => {
+        const emailInput = document.getElementById("recipient-email");
+        const status = document.getElementById("email-status");
+        const sendBtn = document.getElementById("send-email-btn");
+        const email = emailInput.value.trim();
+
+        if (!email || !email.includes("@")) {
+          status.textContent = "Please enter a valid email address.";
+          return;
+        }
+
+        if (EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID) {
+          sendBtn.disabled = true;
+          status.textContent = "Sending invite...";
+          try {
+            const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                service_id: EMAILJS_SERVICE_ID,
+                template_id: EMAILJS_TEMPLATE_ID,
+                user_id: EMAILJS_PUBLIC_KEY,
+                template_params: {
+                  to_email: email,
+                  message: finalSummaryText
+                }
+              })
+            });
+            if (res.ok) {
+              status.textContent = "Sent to " + email + "! 💌";
+            } else {
+              throw new Error("Failed");
+            }
+          } catch (err) {
+            status.textContent = "Could not auto-send — opening your mail app instead...";
+            window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("It's a date! 💌")}&body=${encodeURIComponent(finalSummaryText)}`;
+          } finally {
+            sendBtn.disabled = false;
+          }
+        } else {
+          status.textContent = "Opening your email app...";
+          window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("It's a date! 💌")}&body=${encodeURIComponent(finalSummaryText)}`;
+        }
+      });
+
+      renderCalendar();
+    });
   </script>
 </body>
 </html>
